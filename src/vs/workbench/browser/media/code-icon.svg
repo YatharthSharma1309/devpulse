@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0533"/>
+      <stop offset="100%" style="stop-color:#0d1b2a"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="50%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#06b6d4"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="180" fill="url(#bgGrad)"/>
+
+  <!-- Glow circle -->
+  <circle cx="512" cy="512" r="340" fill="none" stroke="url(#accentGrad)" stroke-width="2" opacity="0.25"/>
+
+  <!-- Lightning bolt / pulse symbol -->
+  <path d="M 590 160 L 400 530 L 500 530 L 434 864 L 680 440 L 570 440 Z"
+        fill="url(#pulseGrad)" filter="url(#glow)" opacity="0.95"/>
+
+  <!-- Horizontal pulse lines (EKG style) -->
+  <polyline points="100,620  220,620  260,560  300,680  340,520  380,620  924,620"
+            fill="none" stroke="url(#accentGrad)" stroke-width="20"
+            stroke-linecap="round" stroke-linejoin="round"
+            opacity="0.45" filter="url(#glow)"/>
+</svg>
